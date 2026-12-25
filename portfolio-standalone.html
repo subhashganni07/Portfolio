@@ -1,0 +1,470 @@
+<title>Subhash Ganni portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: a test run report. Quiet paper-like page, one hero comparison of two runs drawn to scale, mono labels for data, results in pass-green and fail-red only. */
+:root{
+  --bg:#F2F4F6; --surface:#FFFFFF; --ink:#101B26; --muted:#56636F; --line:#D5DBE1;
+  --pass:#0E7C4A; --pass-soft:#DDF1E7; --fail:#C8402B; --fail-soft:#F9E3DE;
+  --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-body:'Public Sans','Segoe UI',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D141B; --surface:#141D26; --ink:#E6EDF3; --muted:#93A1AE; --line:#26323E;
+  --pass:#4CCB8C; --pass-soft:#12291F; --fail:#F07A66; --fail-soft:#33191A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D141B; --surface:#141D26; --ink:#E6EDF3; --muted:#93A1AE; --line:#26323E;
+  --pass:#4CCB8C; --pass-soft:#12291F; --fail:#F07A66; --fail-soft:#33191A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-block:20px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--f-display);font-weight:700;font-size:18px;text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;padding-block:56px 48px;align-items:start}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12.5px;color:var(--pass);background:var(--pass-soft);padding:5px 11px;border-radius:999px;margin-bottom:20px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--pass);display:block}
+h1{font-size:clamp(2.1rem,5.2vw,3.6rem);font-weight:700}
+.role{margin-top:14px;font-family:var(--f-mono);font-size:13.5px;color:var(--muted)}
+.lede{margin-top:20px;max-width:56ch;font-size:17.5px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{font:500 14.5px var(--f-body);border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{border-color:var(--pass)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--pass);outline-offset:3px}
+.email-line{margin-top:14px;font-family:var(--f-mono);font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+
+/* run report card */
+.report{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.report h2{font-size:15px;font-family:var(--f-mono);font-weight:500;letter-spacing:0;color:var(--muted)}
+.runs{display:grid;gap:18px;margin-top:20px}
+.run-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:7px;flex-wrap:wrap}
+.run-head b{font-weight:600}
+.run-head span{font-family:var(--f-mono);font-size:13px}
+.track{height:18px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar{height:100%;border-radius:4px}
+.bar.before{width:100%;background:var(--fail)}
+.bar.after{width:35%;background:var(--pass)}
+.report-foot{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:14px}
+.report-foot dt{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.report-foot dd{margin:2px 0 0;font-weight:600}
+.axis{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+
+/* sections */
+section{padding-block:52px;border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:8px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:700}
+.sec-head p{color:var(--muted);max-width:62ch}
+
+/* totals */
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.total{padding:20px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.total b{display:block;font-family:var(--f-display);font-size:2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.total span{display:block;margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.4}
+
+/* case studies */
+.cases{display:grid;gap:18px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px 36px}
+.case h3{font-size:1.3rem;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-family:var(--f-mono);font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+.case dl{margin:0;display:grid;gap:14px}
+.case dt{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.case dd{margin:3px 0 0}
+.case dd.res{font-weight:600}
+.case dd.res em{font-style:normal;color:var(--pass)}
+
+/* demo projects */
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.demo{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.demo h3{font-size:1.1rem}
+.demo ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--muted)}
+.demo li{margin-bottom:4px}
+.demo .tags{margin-top:auto;padding-top:6px}
+
+/* experience */
+.job{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:14px 36px;padding-block:6px 30px}
+.job + .job{border-top:1px solid var(--line);padding-top:30px}
+.job h3{font-size:1.2rem}
+.job .meta{margin-top:6px;color:var(--muted);font-size:14.5px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:9px;max-width:72ch}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px}
+.skill{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;padding-block:14px;border-top:1px solid var(--line);font-size:15px}
+.skill dt{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.skill dd{margin:0}
+
+/* about / contact */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px}
+.two h3{font-size:1.15rem;margin-bottom:8px}
+.two p+p{margin-top:10px}
+.muted{color:var(--muted)}
+footer{padding-block:34px 44px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+.toast{font-family:var(--f-mono);font-size:12.5px;color:var(--pass);min-height:1.2em;margin-top:8px}
+
+.track{background:linear-gradient(to right,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px)),var(--bg)}
+html{scroll-behavior:smooth}
+.theme{font:500 13px var(--f-mono);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.theme:hover{color:var(--ink);border-color:var(--ink)}
+.navrow{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+
+/* big result per case */
+.big{margin-top:18px;padding:14px 16px;border-radius:8px;background:var(--pass-soft);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--pass);font-variant-numeric:tabular-nums}
+.big span{font-size:13.5px;color:var(--ink)}
+
+/* one payment, five checks */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:step}
+.flow li{position:relative;background:var(--surface);border:1px solid var(--line);padding:18px 16px 18px;margin-left:-1px;display:flex;flex-direction:column;gap:6px}
+.flow li:first-child{border-radius:10px 0 0 10px;margin-left:0}
+.flow li:last-child{border-radius:0 10px 10px 0}
+.flow .layer{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.flow h3{font-size:1.02rem}
+.flow p{font-size:14px;color:var(--muted);line-height:1.5}
+.flow .ok{margin-top:auto;padding-top:10px;font-family:var(--f-mono);font-size:12px;color:var(--pass)}
+.flow .ok::before{content:"✓ ";}
+.flow li::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:2}
+.flow li:last-child::after{display:none}
+
+@media (max-width:820px){
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .flow li,.flow li:first-child,.flow li:last-child{border-radius:0;margin-left:0;margin-top:-1px}
+  .flow li:first-child{border-radius:10px 10px 0 0;margin-top:0}
+  .flow li:last-child{border-radius:0 0 10px 10px}
+  .flow li::after{right:auto;left:50%;top:auto;bottom:-7px;transform:translateX(-50%) rotate(135deg)}
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:36px 36px}
+  .case,.job{grid-template-columns:minmax(0,1fr)}
+  .skill{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Subhash S Ganni</a>
+    <div class="navrow">
+      <nav class="nav" aria-label="Sections">
+        <a href="#impact">Impact</a>
+        <a href="#layers">Approach</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button" id="theme" aria-label="Switch between light and dark theme">Dark</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="status"><i></i>Available to join immediately</p>
+        <h1>Test automation that tells your team the truth on every build.</h1>
+        <p class="role">QA Automation Engineer · SDET · 5.5+ years · Banking and e-commerce</p>
+        <p class="lede">I build and scale automation across UI, API, messaging, mobile and database layers. At Bank of Queensland I led a 350+ test migration from Selenium to Playwright that cut the regression run from over three hours to about 70 minutes.</p>
+        <div class="cta">
+          <a class="btn" href="https://www.linkedin.com/in/subhash-ganni-334826441" target="_blank" rel="noopener">LinkedIn profile</a>
+          <button class="btn ghost" type="button" id="copy-email">Copy email address</button>
+        </div>
+        <p class="email-line">subhashganni07@gmail.com · Hyderabad, open to relocation</p>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+      </div>
+
+      <aside class="report" aria-label="Regression suite run times, before and after migration">
+        <h2>regression-suite · 350+ tests</h2>
+        <div class="runs">
+          <div>
+            <div class="run-head"><b>Selenium, sequential</b><span>3h 20m (200 min)</span></div>
+            <div class="track"><div class="bar before"></div></div>
+          </div>
+          <div>
+            <div class="run-head"><b>Playwright, parallel workers</b><span>~70 min</span></div>
+            <div class="track"><div class="bar after"></div></div>
+            <div class="axis"><span>0</span><span>100 min</span><span>200 min</span></div>
+          </div>
+        </div>
+        <dl class="report-foot">
+          <div><dt>Faster by</dt><dd>~65%</dd></div>
+          <div><dt>Runs</dt><dd>Every build, not nightly</dd></div>
+          <div><dt>Project</dt><dd>Bank of Queensland</dd></div>
+          <div><dt>Role</dt><dd>Led the migration</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <section id="impact">
+      <div class="sec-head">
+        <p class="label">Summary of the run</p>
+        <h2>What I've delivered</h2>
+        <p>Numbers from my work on the Bank of Queensland banking project.</p>
+      </div>
+      <div class="totals">
+        <div class="total"><b>600+</b><span>automated UI and API test cases across 8 business modules</span></div>
+        <div class="total"><b>100+</b><span>REST API endpoints automated with REST Assured</span></div>
+        <div class="total"><b>12+</b><span>Kafka topics and Pub/Sub pipelines validated end to end</span></div>
+        <div class="total"><b>25+</b><span>mobile user journeys on 6 Android and iOS configurations</span></div>
+        <div class="total"><b>5</b><span>junior QA engineers and interns mentored</span></div>
+      </div>
+    </section>
+
+    <section id="layers">
+      <div class="sec-head">
+        <p class="label">How I test</p>
+        <h2>One payment, checked at every layer</h2>
+        <p>A passing screen is not enough in banking. For a fund transfer or bill payment I verify the same transaction from the user's tap down to the stored record.</p>
+      </div>
+      <ol class="flow">
+        <li><span class="layer">UI and mobile</span><h3>User submits the payment</h3><p>Playwright, Selenium and Appium drive the real journey on web and devices.</p><span class="ok">Right screen, right message</span></li>
+        <li><span class="layer">API</span><h3>Request reaches the service</h3><p>REST Assured checks the contract, negative cases and expired tokens.</p><span class="ok">Correct response and errors</span></li>
+        <li><span class="layer">Messaging</span><h3>Event is published</h3><p>Kafka and Pub/Sub payloads checked for schema and event order.</p><span class="ok">Consumers get it in order</span></li>
+        <li><span class="layer">Database</span><h3>Record is stored</h3><p>SQL on Spanner and BigQuery confirms accounts, transactions and payments.</p><span class="ok">Balances and records match</span></li>
+        <li><span class="layer">Pipeline</span><h3>Result reaches the team</h3><p>Jenkins runs it on every build; traces and logs explain any failure.</p><span class="ok">Defect found at commit</span></li>
+      </ol>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head">
+        <p class="label">Case studies</p>
+        <h2>Projects</h2>
+        <p>Work from the Bank of Queensland engagement. Client code is private, so these are written up as case studies.</p>
+      </div>
+      <div class="cases">
+
+        <article class="case">
+          <div>
+            <p class="label">Case 1 · Performance</p>
+            <h3>Selenium to Playwright migration</h3>
+            <p class="big"><b>~65%</b><span>faster full regression run</span></p>
+            <div class="tags"><span class="tag">Playwright</span><span class="tag">Parallel workers</span><span class="tag">Jenkins</span><span class="tag">Trace Viewer</span></div>
+          </div>
+          <dl>
+            <div><dt>Problem</dt><dd>A 350+ test regression suite took about 3h 20m, so it only ran overnight and developers learned about failures the next day.</dd></div>
+            <div><dt>What I did</dt><dd>Led the migration to Playwright using native parallel workers and auto-waiting, and wired the suite into Jenkins pipelines with parallel stages.</dd></div>
+            <div><dt>Result</dt><dd class="res">Full run down to about 70 minutes (<em>~65% faster</em>). Regression moved from nightly-only to every build, so defects are caught at commit time.</dd></div>
+          </dl>
+        </article>
+
+        <article class="case">
+          <div>
+            <p class="label">Case 2 · Framework</p>
+            <h3>Java Page Object Model framework</h3>
+            <p class="big"><b>600+</b><span>UI and API tests across 8 modules</span></p>
+            <div class="tags"><span class="tag">Java</span><span class="tag">TestNG</span><span class="tag">Cucumber</span><span class="tag">Maven</span></div>
+          </div>
+          <dl>
+            <div><dt>Problem</dt><dd>Tests across several banking modules needed one consistent, maintainable structure that new engineers could pick up quickly.</dd></div>
+            <div><dt>What I did</dt><dd>Designed reusable page components, data-driven testing from external data sources, and framework standards. Mentored 5 junior engineers and interns on using them.</dd></div>
+            <div><dt>Result</dt><dd class="res">Scaled to <em>600+ UI and API tests</em> across 8 business modules, covering login, fund transfers, bill payments and transaction processing.</dd></div>
+          </dl>
+        </article>
+
+        <article class="case">
+          <div>
+            <p class="label">Case 3 · API</p>
+            <h3>REST API automation suite</h3>
+            <p class="big"><b>100+</b><span>endpoints automated</span></p>
+            <div class="tags"><span class="tag">REST Assured</span><span class="tag">Postman</span><span class="tag">Contract validation</span></div>
+          </div>
+          <dl>
+            <div><dt>Problem</dt><dd>Account, payment and authentication services needed coverage that did not depend on the UI.</dd></div>
+            <div><dt>What I did</dt><dd>Automated endpoints for account management, fund transfers, payments and authentication, including contract validation, negative scenarios and token-expiry cases.</dd></div>
+            <div><dt>Result</dt><dd class="res"><em>100+ endpoints</em> covered, run alongside the UI suites in the same pipeline.</dd></div>
+          </dl>
+        </article>
+
+        <article class="case">
+          <div>
+            <p class="label">Case 4 · Data and messaging</p>
+            <h3>Kafka, Pub/Sub and database validation</h3>
+            <p class="big"><b>12+</b><span>topics validated end to end</span></p>
+            <div class="tags"><span class="tag">Apache Kafka</span><span class="tag">Google Pub/Sub</span><span class="tag">Cloud Spanner</span><span class="tag">BigQuery</span><span class="tag">SQL</span></div>
+          </div>
+          <dl>
+            <div><dt>Problem</dt><dd>A payment can look correct on screen while the event or the stored record is wrong.</dd></div>
+            <div><dt>What I did</dt><dd>Validated payload schema and event ordering across producers, consumers and downstream payment services, then confirmed customer account, transaction and payment records with SQL.</dd></div>
+            <div><dt>Result</dt><dd class="res"><em>12+ topics</em> validated end to end, with backend data integrity confirmed on Spanner and BigQuery.</dd></div>
+          </dl>
+        </article>
+
+        <article class="case">
+          <div>
+            <p class="label">Case 5 · Mobile</p>
+            <h3>Cross-device banking journeys</h3>
+            <p class="big"><b>25+</b><span>journeys on 6 device configurations</span></p>
+            <div class="tags"><span class="tag">Appium</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">ADB</span></div>
+          </div>
+          <dl>
+            <div><dt>Problem</dt><dd>The mobile experience had to stay consistent across different devices and operating systems.</dd></div>
+            <div><dt>What I did</dt><dd>Built Appium automation and ran it as cross-device suites.</dd></div>
+            <div><dt>Result</dt><dd class="res"><em>25+ user journeys</em> across 6 Android and iOS device configurations.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="sec-head">
+        <p class="label">Open practice work</p>
+        <h2>Demo projects</h2>
+        <p>Two smaller projects that show how I structure UI and API automation, written to be read as code.</p>
+      </div>
+      <div class="demos">
+        <article class="demo">
+          <h3>Playwright shop E2E suite</h3>
+          <ul>
+            <li>34 tests: login with five negative cases, search, cart and full checkout</li>
+            <li>Page objects, fixtures and external JSON test data</li>
+            <li>Desktop and mobile profiles, traces on retry, CI workflow with report upload</li>
+          </ul>
+          <div class="tags"><span class="tag">Playwright</span><span class="tag">JavaScript</span><span class="tag">GitHub Actions</span></div>
+        </article>
+        <article class="demo">
+          <h3>REST Assured booking API suite</h3>
+          <ul>
+            <li>Token authentication, CRUD with read-back checks and search</li>
+            <li>JSON schema contract validation</li>
+            <li>Negative cases: missing, fake and tampered tokens, missing fields, unknown ids</li>
+          </ul>
+          <div class="tags"><span class="tag">Java</span><span class="tag">REST Assured</span><span class="tag">TestNG</span><span class="tag">Maven</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-head">
+        <p class="label">History</p>
+        <h2>Experience</h2>
+      </div>
+
+      <div class="job">
+        <div>
+          <h3>Junior QA Engineer</h3>
+          <p class="meta">ICONS Web Tech Pvt Ltd, Bangalore<br><span class="mono">Jun 2022 – Dec 2026</span><br>Client: Bank of Queensland (banking)</p>
+        </div>
+        <ul>
+          <li>Led the migration of a 350+ test regression suite from Selenium to Playwright, reducing a full run from ~3h 20m to ~70 minutes.</li>
+          <li>Designed a scalable Java Page Object Model framework with data-driven testing, growing to 600+ UI and API test cases across 8 modules.</li>
+          <li>Automated end-to-end banking workflows: login, fund transfers, bill payments and transaction processing.</li>
+          <li>Automated 100+ REST endpoints with REST Assured, and validated 12+ Kafka and Pub/Sub flows plus SQL checks on Spanner and BigQuery.</li>
+          <li>Built Appium suites for 25+ journeys across 6 Android and iOS configurations.</li>
+          <li>Integrated suites into Jenkins with parallel stages; debugged failures from Playwright traces and GCP Cloud Logging instead of reproducing them locally, and used GenAI tools for script generation, test data and root cause analysis.</li>
+          <li>Mentored 5 junior QA engineers and interns. Managed defects in JIRA within a 10-member Agile/Scrum team and reported quality metrics and release readiness to client stakeholders.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div>
+          <h3>QA Engineer Intern</h3>
+          <p class="meta">ICONS Web Tech Pvt Ltd, Bangalore<br><span class="mono">Feb 2021 – Apr 2022</span><br>Project: e-commerce web application</p>
+        </div>
+        <ul>
+          <li>Built and maintained Selenium WebDriver and Playwright scripts for key workflows of a live e-commerce application.</li>
+          <li>Ran functional, regression and UI testing across registration, login, search, cart, checkout, payment and order management.</li>
+          <li>Tested REST APIs in Postman and verified database consistency with SQL.</li>
+          <li>Logged and verified defects in JIRA, and supported regression runs that reduced manual testing effort.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div>
+          <h3>Railway construction billing support</h3>
+          <p class="meta">Family contracting firm, Central Railway works<br><span class="mono">Alongside full-time role</span></p>
+        </div>
+        <ul>
+          <li>Prepare running account (RA) bill abstracts and GST tax invoices for railway civil works, including PSC slabs, ballast retainers and reinforcement steel.</li>
+          <li>Reconcile executed quantities against scope, rates and previous bills, and check totals, rounding and GST before submission.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head">
+        <p class="label">Toolchain</p>
+        <h2>Skills</h2>
+      </div>
+      <dl class="skills" style="margin:0">
+        <div class="skill"><dt>UI automation</dt><dd>Playwright, Selenium WebDriver, Cucumber (BDD)</dd></div>
+        <div class="skill"><dt>Languages</dt><dd>Java, JavaScript, SQL</dd></div>
+        <div class="skill"><dt>Frameworks</dt><dd>TestNG, JUnit, Page Object Model, data-driven and hybrid frameworks</dd></div>
+        <div class="skill"><dt>API testing</dt><dd>REST Assured, Postman, contract validation, token and authentication testing</dd></div>
+        <div class="skill"><dt>Mobile</dt><dd>Appium, Android, iOS, ADB, Vysor</dd></div>
+        <div class="skill"><dt>Messaging</dt><dd>Apache Kafka, Google Pub/Sub</dd></div>
+        <div class="skill"><dt>Databases</dt><dd>MySQL, Oracle, Google Cloud Spanner, BigQuery</dd></div>
+        <div class="skill"><dt>CI/CD</dt><dd>Jenkins, Maven, parallel execution, Git, GitHub, Bitbucket</dd></div>
+        <div class="skill"><dt>Cloud</dt><dd>GCP, GCP Cloud Logging, AWS, Playwright Trace Viewer</dd></div>
+        <div class="skill"><dt>Process</dt><dd>SDLC, STLC, shift-left testing, defect life cycle, JIRA, Agile and Scrum</dd></div>
+        <div class="skill"><dt>AI tools</dt><dd>ChatGPT, Claude, Cursor, GitHub Copilot</dd></div>
+        <div class="skill"><dt>Web</dt><dd>HTML, CSS, React</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <div class="two">
+        <div>
+          <p class="label">Background</p>
+          <h3>Education and languages</h3>
+          <p><b>B.E., Computer Science and Engineering</b><br>AGM Rural College of Engineering and Technology, Hubballi (VTU)<br><span class="mono muted">2022 · CGPA 7.5 / 10</span></p>
+          <p class="muted">English, Telugu, Kannada, Hindi, Tamil</p>
+        </div>
+        <div>
+          <p class="label">Contact</p>
+          <h3>Let's talk about your test suite</h3>
+          <p>I'm open to QA automation and SDET roles, and open to relocation from Hyderabad.</p>
+          <p class="mono" style="overflow-wrap:anywhere">subhashganni07@gmail.com</p>
+          <p><a href="https://www.linkedin.com/in/subhash-ganni-334826441" target="_blank" rel="noopener">linkedin.com/in/subhash-ganni-334826441</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Subhash S Ganni · QA Automation Engineer</span>
+    <span class="mono">Last run: Dec 2026</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var tb=document.getElementById('theme'),root=document.documentElement;
+  function isDark(){
+    var t=root.getAttribute('data-theme');
+    if(t)return t==='dark';
+    return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function label(){tb.textContent=isDark()?'Light':'Dark'}
+  tb.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');label()});
+  label();
+})();
+(function(){
+  var btn=document.getElementById('copy-email'),toast=document.getElementById('toast');
+  var email='subhashganni07@gmail.com';
+  function say(t){toast.textContent=t;setTimeout(function(){toast.textContent=''},2500)}
+  btn.addEventListener('click',function(){
+    function fallback(){
+      var r=document.createRange(),el=document.querySelector('.email-line');
+      r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      say('Press copy to save the address');
+    }
+    try{
+      navigator.clipboard.writeText(email).then(function(){say('Email address copied')},fallback);
+    }catch(e){fallback()}
+  });
+})();
+</script>
